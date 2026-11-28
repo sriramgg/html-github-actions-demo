@@ -1,15 +1,17 @@
-name: Simple HTML CI
-
+name: HTML CI
 on:
   push:
-    branches: [ main ]
-
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
-
-      - name: Deploy Success (Just a dummy message)
-        run: echo "🎉 HTML Code Deployed!"
+      - uses: actions/checkout@v4
+      - run: |
+          test -s index.html
+          grep -qi '<html' index.html
+          grep -qi '<title>' index.html
+          grep -qi '</html>' index.html
